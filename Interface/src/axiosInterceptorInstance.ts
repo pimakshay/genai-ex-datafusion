@@ -6,9 +6,9 @@ const axiosInterceptorInstance = axios.create({
 });
 
 axiosInterceptorInstance.interceptors.request.use(
-  (config) => {
-    // Get the token from cookies
-    const tokenCookie = cookies().get("token");
+  async (config) => {
+    // Get the token from cookies (cookies() is async since Next.js 15)
+    const tokenCookie = (await cookies()).get("token");
 
     // Safely access token value if tokenCookie is defined
     const token = tokenCookie?.value;

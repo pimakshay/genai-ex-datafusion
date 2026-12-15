@@ -4,7 +4,7 @@ import { FileList } from "@/components/active-project-detail/FileList";
 import { useState, useEffect } from "react";
 import { getFilesByUserIdProjectId } from "@/db/files";
 import { UserAuth } from "@/app/context/AuthContext";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { ChatPanel } from "@/components/active-project-detail/ChatPanel";
 
 interface FileItem {
@@ -15,11 +15,8 @@ interface FileItem {
   dateUploaded: Date;
 }
 
-interface ComponentProps {
-  params?: { id?: string };
-}
-
-export default function Component({ params }: ComponentProps) {
+export default function Component() {
+  const params = useParams<{ id: string }>();
   const [files, setFiles] = useState<FileItem[]>([]);
   const [selectedFileIds, setSelectedFileIds] = useState<string[]>([]);
   const { user, loading: authLoading }: any = UserAuth(); // Use 'loading' from auth context

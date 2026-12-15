@@ -19,7 +19,7 @@ const data: DataPoint[] = [
 ];
 
 export default function CustomerLocationGlobe() {
-  const globeRef = useRef<any>();
+  const globeRef = useRef<any>(undefined);
 
   const globeMaterial = useMemo(() => {
     const material = new THREE.MeshPhongMaterial({ color: "white" });
