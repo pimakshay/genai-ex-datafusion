@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { FileIcon, Trash2Icon, UploadIcon, XIcon } from "lucide-react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { UserAuth } from "@/app/context/AuthContext";
 import { getFilesByUserIdProjectId, uploadFileToDb } from "@/db/files";
 import { FileUploadPopup } from "@/components/shared/FileUploadPopup";
@@ -43,7 +43,8 @@ async function getProjectFiles(
   }
 }
 
-export default function Component({ params }: { params: { id: string } }) {
+export default function Component() {
+  const params = useParams<{ id: string }>();
   const searchParams = useSearchParams();
   const { user, loading: authLoading }: any = UserAuth(); // Use 'loading' from auth context
   const router = useRouter();

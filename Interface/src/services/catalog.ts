@@ -110,7 +110,7 @@ export const saveProduct = async (
   });
 
   if (!parse.success) {
-    return { message: parse.error.errors[0].message };
+    return { message: parse.error.issues[0].message };
   }
   try {
     const postData: ProductData = {
